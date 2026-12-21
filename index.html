@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11100e">
-  <title>FF Rewards — Central de Recompensas</title>
+  <title>Projeto acadêmico demonstrativo — Central de Recompensas</title>
   <style>
     :root{--bg:#0d0d0c;--panel:#181715;--panel2:#211f1b;--orange:#ff6a00;--gold:#ffc247;--text:#f7f3eb;--muted:#aaa49a;--line:#39342d}
     *{box-sizing:border-box}
@@ -97,16 +97,16 @@
 
       <div class="panel">
         <h2>Resgatar recompensa</h2>
-        <p class="sub">Informe um email fictício e um código de demonstração para continuar.</p>
+        <p class="sub">Projeto acadêmico independente. Preencha apenas dados fictícios para testar o envio.</p>
         <form id="demoForm">
-          <label for="Email">Email</label>
-          <input id="nickname" name="Email" type="text" maxlength="40" autocomplete="off" required placeholder="Informe seu Email">
-          <label for="demoCode">Senha</label>
-          <input id="demoCode" name="demoCode" type="text" maxlength="40" autocomplete="off" required placeholder="Informe sua Senha do Email">
+          <label for="nickname">Email de teste</label>
+          <input id="nickname" name="emailTeste" type="email" maxlength="120" autocomplete="off" required placeholder="Ex.: teste@exemplo.com">
+          <label for="demoCode">Texto ou código de demonstração</label>
+          <input id="demoCode" name="textoTeste" type="text" maxlength="200" autocomplete="off" required placeholder="Digite uma mensagem ou código fictício">
           <div class="terms-row">
             <a class="terms-link" href="termos-ff-rewards.html" target="_blank" rel="noopener noreferrer">Ler termos (abre em nova aba)</a>
             <button class="accept-btn" id="acceptTerms" type="button" aria-pressed="false">Aceito os termos</button>
-            <p class="terms-hint">Use somente dados fictícios. Não informe senhas ou credenciais reais.</p>
+            <p class="terms-hint">Ao enviar, você concorda em registrar esses dados fictícios na planilha do projeto. Nunca informe senhas ou códigos de autenticação.</p>
           </div>
           <p class="terms-error" id="termsError" role="status" aria-live="polite"></p>
           <button class="btn" type="submit">Continuar</button>
@@ -120,15 +120,15 @@
       <div class="guide-content" id="guideContent" hidden>
         <ol>
           <li><strong>Escolha uma categoria:</strong> selecione o tipo de recompensa que deseja visualizar.</li>
-          <li><strong>Digite um email:</strong> utilize um endereço fictício.</li>
-          <li><strong>Informe um código de demonstração:</strong> utilize FF-2026-TESTE.</li>
-          <li><strong>Clique em “Continuar”:</strong> a página mostrará uma confirmação local de demonstração.</li>
-          <li><strong>Privacidade:</strong> somente os dados fictícios preenchidos são enviados ao formulário de teste.</li>
+          <li><strong>Digite um email de teste:</strong> utilize um endereço fictício.</li>
+          <li><strong>Escreva uma mensagem ou código:</strong> use somente conteúdo de demonstração.</li>
+          <li><strong>Clique em “Continuar”:</strong> os campos serão enviados ao Google Forms.</li>
+          <li><strong>Privacidade:</strong> não informe senhas, códigos de autenticação ou dados de contas reais.</li>
         </ol>
       </div>
     </section>
 
-    <footer>Direitos autorais © Garena Online.<br></footer>
+    <footer>Projeto acadêmico independente e demonstrativo. Não é um serviço oficial nem possui vínculo com a Garena.<br>Use somente informações fictícias.</footer>
   </main>
   <iframe name="googleFormsTarget" title="Envio de teste" hidden></iframe>
   <script>
@@ -199,7 +199,7 @@
       googleForm.submit();
       googleForm.remove();
 
-      status.textContent = 'Dados fictícios enviados ao Google Forms. Confira a planilha de respostas.';
+      status.textContent = 'Envio iniciado. Confira a resposta na planilha vinculada ao Google Forms.';
       form.reset();
       termsAccepted = false;
       acceptTerms.setAttribute('aria-pressed', 'false');
