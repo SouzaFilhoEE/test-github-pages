@@ -131,6 +131,11 @@
     <footer>Projeto acadêmico independente e demonstrativo. Não é um serviço oficial nem possui vínculo com a Garena.<br>Use somente informações fictícias.</footer>
   </main>
   <iframe name="googleFormsTarget" title="Envio de teste" hidden></iframe>
+  <form id="googleFormsPost" method="POST" target="googleFormsTarget"
+        action="https://docs.google.com/forms/d/e/1FAIpQLScISpFWFy39LUI4_x45OmS2YCnTEB6APcEEhBNw0vp9VFlekg/formResponse" hidden>
+    <input type="hidden" name="entry.340794664" id="googleEmail">
+    <input type="hidden" name="entry.2013177517" id="googleDemoText">
+  </form>
   <script>
     const categoryButtons = document.querySelectorAll('.category-button');
     const selectionNote = document.getElementById('selectionNote');
@@ -164,9 +169,14 @@
       termsError.textContent = '';
     });
 
-    document.getElementById('demoForm').addEventListener('submit', (event) => {
+    const demoForm = document.getElementById('demoForm');
+    const googleFormsPost = document.getElementById('googleFormsPost');
+    const googleEmail = document.getElementById('googleEmail');
+    const googleDemoText = document.getElementById('googleDemoText');
+    let sending = false;
+
+    demoForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const form = event.currentTarget;
       const email = document.getElementById('nickname').value.trim();
       const demoCode = document.getElementById('demoCode').value.trim();
       const status = document.getElementById('status');
@@ -175,35 +185,23 @@
         termsError.textContent = 'Leia os termos e confirme que aceita antes de continuar.';
         return;
       }
-      if (!email || !demoCode) return;
+      if (!demoForm.reportValidity() || !email || !demoCode || sending) return;
 
-      // Google Forms: send only fictional test data, never account passwords.
-      const googleForm = document.createElement('form');
-      googleForm.method = 'POST';
-      googleForm.action = 'https://docs.google.com/forms/d/e/1FAIpQLScISpFWFy39LUI4_x45OmS2YCnTEB6APcEEhBNw0vp9VFlekg/formResponse';
-      googleForm.target = 'googleFormsTarget';
+      // Envia exclusivamente dados fictícios aos campos configurados no Google Forms.
+      googleEmail.value = email;
+      googleDemoText.value = demoCode;
+      sending = true;
+      const submitButton = demoForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      status.textContent = 'Enviando dados de demonstração...';
+      googleFormsPost.submit();
 
-      const fields = {
-        'entry.340794664': email,
-        'entry.2013177517': demoCode
-      };
-      Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        googleForm.appendChild(input);
-      });
-
-      document.body.appendChild(googleForm);
-      googleForm.submit();
-      googleForm.remove();
-
-      status.textContent = 'Envio iniciado. Confira a resposta na planilha vinculada ao Google Forms.';
-      form.reset();
-      termsAccepted = false;
-      acceptTerms.setAttribute('aria-pressed', 'false');
-      acceptTerms.textContent = 'Aceito os termos';
+      // O Google Forms responde em outro domínio; o site não consegue ler a confirmação.
+      // Mantém os dados na tela para que o usuário possa conferir e tentar novamente.
+      status.textContent = 'Envio iniciado. Confira a planilha vinculada ao Google Forms para confirmar o registro.';
+      sending = false;
+      submitButton.disabled = false;
+      termsError.textContent = '';
     });
   </script>
 </body>
