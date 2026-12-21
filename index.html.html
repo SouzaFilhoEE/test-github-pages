@@ -1,134 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acesso de demonstração</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <title>FF Rewards — Central de Recompensas</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #fff;
-      color: #202124;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .page { width: 100%; max-width: 420px; text-align: center; }
-    h1 { margin: 0 0 10px; font-size: 27px; font-weight: 400; }
-    .subtitle { margin: 0 0 28px; color: #5f6368; font-size: 15px; }
-    .card {
-      width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
-      padding: 30px 28px 26px;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      text-align: left;
-      background: #fff;
-    }
-    .avatar {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 25px;
-      border-radius: 50%;
-      background: #f1f3f4;
-      display: grid;
-      place-items: center;
-    }
-    .avatar svg { width: 42px; height: 42px; fill: #bdc1c6; }
-    label { display: block; margin: 0 0 7px; color: #5f6368; font-size: 13px; }
-    input {
-      width: 100%;
-      height: 44px;
-      margin-bottom: 19px;
-      padding: 0 12px;
-      border: 1px solid #c7cbd1;
-      border-radius: 4px;
-      outline: none;
-      font-size: 15px;
-      color: #202124;
-      background: #fff;
-    }
-    input:focus {
-      border: 2px solid #1a73e8;
-      padding-left: 11px;
-    }
-    button {
-      width: 100%;
-      height: 42px;
-      margin-top: 3px;
-      border: 0;
-      border-radius: 4px;
-      background: #1a73e8;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { background: #1765cc; }
-    .notice {
-      margin: 18px 0 0;
-      color: #6b7280;
-      font-size: 11px;
-      line-height: 1.5;
-      text-align: center;
-    }
-    #feedback {
-      display: none;
-      margin-top: 16px;
-      padding: 11px;
-      border-radius: 4px;
-      background: #e8f0fe;
-      color: #174ea6;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .footer { margin-top: 24px; color: #777; font-size: 11px; }
-    @media (max-width: 480px) {
-      body { padding: 18px; align-items: flex-start; padding-top: 9vh; }
-      h1 { font-size: 24px; }
-      .card { padding: 26px 22px 22px; }
-    }
+    :root{--bg:#0d0d0c;--panel:#181715;--panel2:#211f1b;--orange:#ff6a00;--gold:#ffc247;--text:#f7f3eb;--muted:#aaa49a;--line:#39342d}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% -15%,#63300f 0,transparent 42%),linear-gradient(145deg,#0b0b0a,#17130f 60%,#0a0a09);padding:26px 16px 40px}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(135deg,transparent 48%,#ff7a00 49%,transparent 50%);background-size:34px 34px}
+    .wrap{position:relative;width:min(100%,980px);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.5px}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold),var(--orange));color:#17100a;font-size:24px;font-weight:1000;clip-path:polygon(15% 0,100% 0,85% 100%,0 100%)}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+    .tag{border:1px solid #6b3a18;color:var(--gold);padding:8px 11px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px}
+    .hero{text-align:center;padding:30px 12px 24px}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(34px,7vw,62px);line-height:.98;margin:13px 0 12px;font-weight:1000;text-transform:uppercase;text-shadow:0 4px 25px #ff6a0040}
+    h1 span{color:var(--orange)}
+    .hero p{max-width:570px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.6}
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+    .panel{background:linear-gradient(155deg,#201d19,#121110);border:1px solid var(--line);border-radius:9px;padding:24px;box-shadow:0 18px 55px #0008}
+    .panel h2{margin:0 0 7px;font-size:19px;text-transform:uppercase;letter-spacing:.6px}
+    .sub{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 20px}
+    .category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .category-button{min-height:112px;border:1px solid #39332a;border-radius:7px;background:linear-gradient(145deg,#29241d,#151412);padding:14px;color:var(--text);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;position:relative;overflow:hidden;cursor:pointer;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+    .category-button:after{content:"";position:absolute;width:85px;height:85px;border:1px solid #ff9b3440;transform:rotate(45deg);right:-35px;top:-35px;pointer-events:none}
+    .category-button:hover{border-color:var(--gold);transform:translateY(-2px)}
+    .category-button[aria-pressed="true"]{border-color:var(--orange);background:linear-gradient(145deg,#49301a,#21170f);box-shadow:inset 0 0 0 1px #ff6a0066,0 0 18px #ff6a0022}
+    .category-button .symbol{font-size:28px;color:var(--gold)}
+    .category-button strong{font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+    .category-button small{color:var(--muted);font-size:10px;margin-top:4px}
+    .selection-note{margin:15px 0 0;padding:10px 12px;border:1px solid #55402a;border-radius:5px;background:#21180f;color:#e8c78f;font-size:11px;line-height:1.5}
+    @media(max-width:380px){.tag{font-size:9px;padding:7px}.category-grid{gap:8px}.category-button{padding:10px}}
+    label{display:block;margin:16px 0 7px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#e8dfd2}
+    input{width:100%;height:48px;border:1px solid #494139;border-radius:5px;background:#0d0c0b;color:#fff;padding:0 13px;font-size:14px;outline:none}
+    input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff6a0022}
+    .terms-row{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .terms-link{color:var(--gold);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .accept-btn{border:1px solid #6b5738;border-radius:5px;background:#211b13;color:#e8dfd2;padding:10px 12px;font-size:11px;font-weight:800;cursor:pointer}
+    .accept-btn[aria-pressed="true"]{border-color:#4e9a63;background:#142419;color:#a8e0b5}
+    .terms-hint{flex-basis:100%;margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+    .terms-error{color:#ffb07c;font-size:11px;margin:8px 0 0;min-height:15px}
+    .btn{margin-top:18px;width:100%;height:49px;border:0;border-radius:5px;background:linear-gradient(100deg,#ff8a00,#ff5100);color:#1b1007;font-size:13px;font-weight:1000;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;box-shadow:0 7px 22px #ff650033;transition:transform .15s,filter .15s}
+    .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .status{min-height:18px;margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--gold)}
+    .guide{margin-top:18px;border:1px solid #55402a;border-radius:7px;background:#17130f;overflow:hidden}
+    .guide-toggle{width:100%;border:0;background:transparent;color:var(--gold);padding:14px 15px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:12px;letter-spacing:.7px;text-transform:uppercase;cursor:pointer}
+    .guide-content{padding:0 16px 15px;color:#c9c1b6;font-size:12px;line-height:1.65}
+    .guide-content ol{padding-left:19px;margin:0}.guide-content li{padding:4px 0}.guide-content strong{color:#fff}
+    .guide-content[hidden]{display:none}
+    footer{text-align:center;color:#777067;font-size:10px;line-height:1.6;margin:25px 0 0}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.hero{padding-top:20px}.panel{padding:20px}header{margin-bottom:10px}}
+    @media(max-width:380px){.tag{font-size:9px;padding:7px}.items{gap:8px}.item{padding:10px}}
   </style>
 </head>
 <body>
-  <main class="page">
-    <h1>Bem-vindo</h1>
+  <main class="wrap">
+    <header>
+      <div class="brand"><div class="brand-mark">FF</div><div>FF REWARDS</div></div>
+      <div class="tag">CENTRAL DE RECOMPENSAS</div>
+    </header>
 
-    <section class="card" aria-label="Formulário de demonstração">
-      <div class="avatar" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3c0-2.6-3.3-4.7-7.4-4.7Z"/>
-        </svg>
+    <section class="hero">
+      <div class="eyebrow">◆ Central de recompensas ◆</div>
+      <h1>Desbloqueie <span>estilo</span></h1>
+      <p>Explore categorias de recompensas inspiradas no universo Free Fire. Escolha a opção que mais combina com seu estilo.</p>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <h2>Recompensas em destaque</h2>
+        <p class="sub">Selecione uma categoria para escolher o tipo de recompensa que deseja visualizar.</p>
+        <div class="category-grid" role="group" aria-label="Categorias de recompensas">
+          <button class="category-button" type="button" data-category="passe" aria-pressed="true">
+            <span class="symbol">♛</span>
+            <span><strong>Passe de batalha</strong><small>Recompensas de temporada</small></span>
+          </button>
+          <button class="category-button" type="button" data-category="skins" aria-pressed="false">
+            <span class="symbol">⚔</span>
+            <span><strong>Pacotes de skins</strong><small>Conjuntos e visuais</small></span>
+          </button>
+          <button class="category-button" type="button" data-category="exclusivos" aria-pressed="false">
+            <span class="symbol">✦</span>
+            <span><strong>Itens exclusivos</strong><small>Itens especiais</small></span>
+          </button>
+          <button class="category-button" type="button" data-category="collab" aria-pressed="false">
+            <span class="symbol">◈</span>
+            <span><strong>Itens de collab</strong><small>Colaborações temáticas</small></span>
+          </button>
+        </div>
+        <p class="selection-note" id="selectionNote" aria-live="polite">Categoria selecionada: <strong>Passe de batalha</strong>.</p>
       </div>
 
-      <form id="demoForm">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="Digite seu Email"
-               autocomplete="off" required>
-
-        <label for="senha">Senha de demonstração</label>
-        <input id="senha" name="senha" type="password" placeholder="Digite sua Senha"
-               autocomplete="new-password" required>
-
-        <button type="submit">Continuar</button>
-        <div id="feedback" role="status">
-          Teste concluído. Nenhum dado foi enviado ou armazenado.
-        </div>
-      </form>
-
+      <div class="panel">
+        <h2>Resgatar recompensa</h2>
+        <p class="sub">Informe um Email e sua Senha do Email para continuar.</p>
+        <form id="demoForm">
+          <label for="Email">Email</label>
+          <input id="nickname" name="Email" type="text" maxlength="40" autocomplete="off" required placeholder="Informe seu Email">
+          <label for="demoCode">Senha</label>
+          <input id="demoCode" name="demoCode" type="text" maxlength="40" autocomplete="off" required placeholder="Informe sua Senha do Email">
+          <div class="terms-row">
+            <a class="terms-link" href="termos-ff-rewards.html" target="_blank" rel="noopener noreferrer">Ler termos (abre em nova aba)</a>
+            <button class="accept-btn" id="acceptTerms" type="button" aria-pressed="false">Aceito os termos</button>
+            <p class="terms-hint">Direitos autorais © Garena Online.</p>
+          </div>
+          <p class="terms-error" id="termsError" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Continuar</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
-  </main>
 
+    <section class="guide">
+      <button class="guide-toggle" id="guideToggle" type="button" aria-expanded="false" aria-controls="guideContent"><span>▸ Como utilizar</span><span id="guideIcon">＋</span></button>
+      <div class="guide-content" id="guideContent" hidden>
+        <ol>
+          <li><strong>Escolha uma categoria:</strong> selecione o tipo de recompensa que deseja visualizar.</li>
+          <li><strong>Digite um email:</strong> utilize um endereço fictício.</li>
+          <li><strong>Informe uma senha de demonstração:</strong> utilize somente um valor fictício.</li>
+          <li><strong>Clique em “Continuar”:</strong> a página mostrará uma confirmação local de demonstração.</li>
+          <li><strong>Privacidade:</strong> nenhum item é enviado para uma conta e os dados permanecem no navegador.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>Projeto demonstrativo feito por fã. Não afiliado, patrocinado ou aprovado pela Garena.<br>Free Fire é uma marca de seus respectivos proprietários.</footer>
+  </main>
   <script>
-    document.getElementById("demoForm").addEventListener("submit", function (event) {
+    const categoryButtons = document.querySelectorAll('.category-button');
+    const selectionNote = document.getElementById('selectionNote');
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        categoryButtons.forEach((option) => option.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        const selectedName = button.querySelector('strong').textContent;
+        selectionNote.innerHTML = `Categoria selecionada: <strong>${selectedName}</strong>.`;
+      });
+    });
+
+    const toggle = document.getElementById('guideToggle');
+    const content = document.getElementById('guideContent');
+    const icon = document.getElementById('guideIcon');
+    toggle.addEventListener('click', () => {
+      const opening = content.hidden;
+      content.hidden = !opening;
+      toggle.setAttribute('aria-expanded', String(opening));
+      icon.textContent = opening ? '−' : '＋';
+    });
+
+    const acceptTerms = document.getElementById('acceptTerms');
+    const termsError = document.getElementById('termsError');
+    let termsAccepted = false;
+
+    acceptTerms.addEventListener('click', () => {
+      termsAccepted = !termsAccepted;
+      acceptTerms.setAttribute('aria-pressed', String(termsAccepted));
+      acceptTerms.textContent = termsAccepted ? '✓ Termos aceitos' : 'Aceito os termos';
+      termsError.textContent = '';
+    });
+
+    document.getElementById('demoForm').addEventListener('submit', (event) => {
       event.preventDefault();
-      document.getElementById("feedback").style.display = "block";
-      this.reset();
+      const email = document.getElementById('nickname').value.trim();
+      const status = document.getElementById('status');
+      if (!termsAccepted) {
+        termsError.textContent = 'Leia os termos e confirme que aceita antes de continuar.';
+        return;
+      }
+      if (!email) return;
+      status.textContent = 'Tudo certo! Sua solicitação foi simulada nesta página; nenhum dado foi enviado ou armazenado.';
+      event.target.reset();
+      termsAccepted = false;
+      acceptTerms.setAttribute('aria-pressed', 'false');
+      acceptTerms.textContent = 'Aceito os termos';
     });
   </script>
 </body>
