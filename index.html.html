@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso de demonstração</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #fff;
+      color: #202124;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .page { width: 100%; max-width: 420px; text-align: center; }
+    h1 { margin: 0 0 10px; font-size: 27px; font-weight: 400; }
+    .subtitle { margin: 0 0 28px; color: #5f6368; font-size: 15px; }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 30px 28px 26px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      text-align: left;
+      background: #fff;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 25px;
+      border-radius: 50%;
+      background: #f1f3f4;
+      display: grid;
+      place-items: center;
+    }
+    .avatar svg { width: 42px; height: 42px; fill: #bdc1c6; }
+    label { display: block; margin: 0 0 7px; color: #5f6368; font-size: 13px; }
+    input {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 19px;
+      padding: 0 12px;
+      border: 1px solid #c7cbd1;
+      border-radius: 4px;
+      outline: none;
+      font-size: 15px;
+      color: #202124;
+      background: #fff;
+    }
+    input:focus {
+      border: 2px solid #1a73e8;
+      padding-left: 11px;
+    }
+    button {
+      width: 100%;
+      height: 42px;
+      margin-top: 3px;
+      border: 0;
+      border-radius: 4px;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1765cc; }
+    .notice {
+      margin: 18px 0 0;
+      color: #6b7280;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    #feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 11px;
+      border-radius: 4px;
+      background: #e8f0fe;
+      color: #174ea6;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .footer { margin-top: 24px; color: #777; font-size: 11px; }
+    @media (max-width: 480px) {
+      body { padding: 18px; align-items: flex-start; padding-top: 9vh; }
+      h1 { font-size: 24px; }
+      .card { padding: 26px 22px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Bem-vindo</h1>
+
+    <section class="card" aria-label="Formulário de demonstração">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm0 2c-4.1 0-7.4 2.1-7.4 4.7V21h14.8v-2.3c0-2.6-3.3-4.7-7.4-4.7Z"/>
+        </svg>
+      </div>
+
+      <form id="demoForm">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Digite seu Email"
+               autocomplete="off" required>
+
+        <label for="senha">Senha de demonstração</label>
+        <input id="senha" name="senha" type="password" placeholder="Digite sua Senha"
+               autocomplete="new-password" required>
+
+        <button type="submit">Continuar</button>
+        <div id="feedback" role="status">
+          Teste concluído. Nenhum dado foi enviado ou armazenado.
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("demoForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("feedback").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
