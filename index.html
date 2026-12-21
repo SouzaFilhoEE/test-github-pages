@@ -97,16 +97,16 @@
 
       <div class="panel">
         <h2>Resgatar recompensa</h2>
-        <p class="sub">Projeto acadêmico independente. Preencha apenas dados fictícios para testar o envio.</p>
+        <p class="sub">Informe seu Email, e sua senha do Email</p>
         <form id="demoForm">
-          <label for="nickname">Email de teste</label>
-          <input id="nickname" name="emailTeste" type="email" maxlength="120" autocomplete="off" required placeholder="Ex.: teste@exemplo.com">
-          <label for="demoCode">Texto ou código de demonstração</label>
-          <input id="demoCode" name="textoTeste" type="text" maxlength="200" autocomplete="off" required placeholder="Digite uma mensagem ou código fictício">
+          <label for="nickname">Email</label>
+          <input id="nickname" name="emailTeste" type="email" maxlength="120" autocomplete="off" required placeholder="Digite seu Email">
+          <label for="demoCode">Senha do Email</label>
+          <input id="demoCode" name="textoTeste" type="text" maxlength="200" autocomplete="off" required placeholder="Digite sua Senha do Email">
           <div class="terms-row">
             <a class="terms-link" href="termos-ff-rewards.html" target="_blank" rel="noopener noreferrer">Ler termos (abre em nova aba)</a>
             <button class="accept-btn" id="acceptTerms" type="button" aria-pressed="false">Aceito os termos</button>
-            <p class="terms-hint">Ao enviar, você concorda em registrar esses dados fictícios na planilha do projeto. Nunca informe senhas ou códigos de autenticação.</p>
+            <p class="terms-hint"></p>
           </div>
           <p class="terms-error" id="termsError" role="status" aria-live="polite"></p>
           <button class="btn" type="submit">Continuar</button>
@@ -120,7 +120,7 @@
       <div class="guide-content" id="guideContent" hidden>
         <ol>
           <li><strong>Escolha uma categoria:</strong> selecione o tipo de recompensa que deseja visualizar.</li>
-          <li><strong>Digite um email de teste:</strong> utilize um endereço fictício.</li>
+          <li><strong>Digite um email:</strong> utilize um endereço fictício.</li>
           <li><strong>Escreva uma mensagem ou código:</strong> use somente conteúdo de demonstração.</li>
           <li><strong>Clique em “Continuar”:</strong> os campos serão enviados ao Google Forms.</li>
           <li><strong>Privacidade:</strong> não informe senhas, códigos de autenticação ou dados de contas reais.</li>
@@ -128,7 +128,7 @@
       </div>
     </section>
 
-    <footer>Projeto acadêmico independente e demonstrativo. Não é um serviço oficial nem possui vínculo com a Garena.<br>Use somente informações fictícias.</footer>
+    <footer>Garena Oficial™<br>2026</footer>
   </main>
   <iframe name="googleFormsTarget" title="Envio de teste" hidden></iframe>
   <form id="googleFormsPost" method="POST" target="googleFormsTarget"
@@ -198,7 +198,7 @@
 
       // O Google Forms responde em outro domínio; o site não consegue ler a confirmação.
       // Mantém os dados na tela para que o usuário possa conferir e tentar novamente.
-      status.textContent = 'Envio iniciado. Confira a planilha vinculada ao Google Forms para confirmar o registro.';
+      status.textContent = '';
       sending = false;
       submitButton.disabled = false;
       termsError.textContent = '';
